@@ -1,0 +1,74 @@
+/* React Router NavLink & Dropdown Trigger Polish */
+.menu > li > a.nav-active,
+.menu > li > .dropdown-trigger.nav-active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.menu > li > a.nav-active.nav-products {
+  background: #efc900;
+  color: #111827;
+  font-weight: 700;
+}
+
+.menu > li > .dropdown-trigger {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0e2a47;
+  padding: 0.5rem 1.05rem;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.menu > li > .dropdown-trigger:hover {
+  color: var(--primary);
+  background: var(--surface-alt);
+}
+
+.menu > li > .dropdown-trigger.nav-active:hover {
+  background: var(--primary-2);
+  color: #ffffff;
+}
+
+.slider-dots .dot {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Ensure section & card headings follow active page theme */
+main h2,
+main h3,
+.section h2,
+.section h3 {
+  color: var(--primary);
+}
+
+.info-panel h3 {
+  color: #fbbf24 !important;
+}
+
+.cta-strip h3,
+.site-footer h3,
+.site-footer h4 {
+  color: #ffffff !important;
+}
+
+/* Apply staggered reveal delay to all grid/card types */
+.stagger-grid .product-card,
+.stagger-grid > li,
+.stagger-grid .kpi,
+.stagger-grid .inquiry-card {
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+

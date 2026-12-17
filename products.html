@@ -22,6 +22,11 @@
           </div>
         </div>
       </div>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
       <ul class="menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html">Products</a></li>
@@ -49,7 +54,31 @@
     </div>
   </section>
 
+  <!-- Category Jump Navigation -->
+  <nav class="product-category-nav" aria-label="Product categories">
+    <div class="category-scroll-container">
+      <a href="#solar-panels" class="cat-chip active"><span>☀️</span> Solar Panels</a>
+      <a href="#inverters" class="cat-chip"><span>⚡</span> Inverters</a>
+      <a href="#cables" class="cat-chip"><span>🔌</span> Cables</a>
+      <a href="#mcb" class="cat-chip"><span>🛡️</span> MCB & Switchgear</a>
+      <a href="#structures-earthing-la" class="cat-chip"><span>🏗️</span> Structures & Earthing</a>
+    </div>
+  </nav>
+
+  <div class="product-toolbar" role="search">
+    <div class="product-search-wrap">
+      <input id="productSearchInput" type="search" placeholder="Filter by brand, product, or spec (e.g., Tata, Bifacial, MCB, Polycab)..." aria-label="Filter products">
+      <button id="productSearchClear" type="button" class="product-search-clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span id="productMatchCount" class="product-match-count"></span>
+  </div>
+
   <main>
+    <div id="productEmptyState" class="product-empty-state" hidden>
+      <h3>No matching products found</h3>
+      <p>Try another brand or keyword, or reset the filter to view all approved equipment.</p>
+      <button id="productResetBtn" type="button" class="btn" style="margin-top:1rem;">Show All Products</button>
+    </div>
     <section class="section section-blue" id="solar-panels">
       <div class="container">
         <div class="section-head reveal">

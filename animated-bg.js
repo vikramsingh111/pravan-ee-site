@@ -154,14 +154,32 @@ class AnimatedBackground {
     this.lines = [];
     this.currentScheme = this.getColorScheme();
     this.animationId = null;
-    
+    this.mouse = { x: null, y: null, radius: 140 };
+    this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     this.resize();
     this.initParticles();
-    this.animate();
-    
+
+    if (this.reducedMotion) {
+      this.drawBackground();
+      this.drawParticles();
+    } else {
+      this.animate();
+    }
+
     window.addEventListener('resize', () => {
       this.resize();
       this.initParticles();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      this.mouse.x = e.clientX;
+      this.mouse.y = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', () => {
+      this.mouse.x = null;
+      this.mouse.y = null;
     });
   }
 
@@ -200,16 +218,16 @@ class AnimatedBackground {
     this.particles = [];
     this.lines = [];
     
-    const particleCount = Math.floor((this.canvas.width * this.canvas.height) / 10000);
-    
+    const particleCount = Math.min(70, Math.max(22, Math.floor((this.canvas.width * this.canvas.height) / 18000)));
+
     for (let i = 0; i < particleCount; i++) {
       this.particles.push({
         x: Math.random() * this.canvas.width,
         y: Math.random() * this.canvas.height,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2,
-        radius: Math.random() * 2 + 1,
-        opacity: Math.random() * 0.5 + 0.2
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: (Math.random() - 0.5) * 0.9,
+        radius: Math.random() * 2 + 1.1,
+        opacity: Math.random() * 0.45 + 0.18
       });
     }
   }
@@ -233,6 +251,17 @@ class AnimatedBackground {
       if (particle.x > this.canvas.width) particle.x = 0;
       if (particle.y < 0) particle.y = this.canvas.height;
       if (particle.y > this.canvas.height) particle.y = 0;
+
+      // Subtle mouse interaction
+      if (this.mouse.x !== null && this.mouse.y !== null) {
+        const mdx = this.mouse.x - particle.x;
+        const mdy = this.mouse.y - particle.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < this.mouse.radius && mdist > 1) {
+          particle.x += (mdx / mdist) * 0.35;
+          particle.y += (mdy / mdist) * 0.35;
+        }
+      }
 
       // Draw particle
       this.ctx.fillStyle = this.currentScheme.particleColor;
@@ -295,22 +324,34 @@ function applyColorScheme() {
     card.style.color = scheme.cardText;
   });
 
-  // Apply to buttons
-  document.querySelectorAll('.btn, button').forEach(btn => {
-    btn.style.backgroundColor = scheme.buttonBg;
-    btn.style.color = scheme.buttonText;
+  // Apply to primary action buttons only (leave icon/toggle/filter buttons styled by CSS)
+  document.querySelectorAll('.btn, button.btn').forEach(btn => {
+    if (!btn.classList.contains('btn-ghost')) {
+      btn.style.backgroundColor = scheme.buttonBg;
+      btn.style.color = scheme.buttonText;
+    }
   });
 
-  // Update text colors (excluding footer)
+  // Update text colors (excluding footer, hero, and dark CTA/info panels)
   document.querySelectorAll('h1, h2, h3').forEach(heading => {
-    if (!heading.closest('footer')) {
+    if (
+      !heading.closest('footer') &&
+      !heading.closest('.hero-home') &&
+      !heading.closest('.page-hero') &&
+      !heading.closest('.cta-strip') &&
+      !heading.closest('.info-panel') &&
+      !heading.closest('.slider-text')
+    ) {
       heading.style.color = scheme.primary;
     }
   });
 
   // Apply to header
-  document.querySelector('header').style.backgroundColor = `rgba(255, 255, 255, 0.95)`;
-  document.querySelector('header').style.borderBottomColor = pageName === 'products' ? '#efc900' : scheme.primary;
+  const header = document.querySelector('header');
+  if (header) {
+    header.style.backgroundColor = 'rgba(255, 255, 255, 0.94)';
+    header.style.borderBottomColor = pageName === 'products' ? '#efc900' : scheme.primary;
+  }
 
   // Products page specific styling
   if (pageName === 'products') {
@@ -340,19 +381,17 @@ function getPageName() {
   return filename === '' ? 'home' : filename;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize animated background
-  const bg = new AnimatedBackground('animated-bg-canvas');
-  
-  // Apply color scheme to all elements
+let bgInitialized = false;
+function initAnimatedBg() {
+  if (bgInitialized || !document.body) return;
+  bgInitialized = true;
+  new AnimatedBackground('animated-bg-canvas');
   applyColorScheme();
-  
-  // Reapply on images load (in case layout shifts)
-  window.addEventListener('load', applyColorScheme);
-});
+}
 
-// Initialize immediately if DOM is already loaded
+document.addEventListener('DOMContentLoaded', initAnimatedBg);
+window.addEventListener('load', applyColorScheme);
+
 if (document.readyState !== 'loading') {
-  const bg = new AnimatedBackground('animated-bg-canvas');
-  applyColorScheme();
+  initAnimatedBg();
 }
