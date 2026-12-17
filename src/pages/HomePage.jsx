@@ -27,7 +27,9 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero-home">
+      <section className="hero-home page-hero-with-bg">
+        <img className="hero-bg-img" src="images/services/ht-lt.jpg" alt="" aria-hidden="true" />
+        <div className="hero-bg-overlay" aria-hidden="true" />
         <Reveal className="container">
           <div className="hero-badge">
             <span className="badge-dot" />
@@ -105,11 +107,16 @@ export default function HomePage() {
                     style={{ '--i': idx + 1 }}
                     onMouseMove={handleCardSpotlight}
                   >
-                    <span className="service-icon" aria-hidden="true">
-                      <Icon size={22} />
-                    </span>
-                    <h3>{srv.title}</h3>
-                    <p>{srv.shortDesc}</p>
+                    <div className="service-card-media">
+                      <img src={srv.image} alt={srv.title} loading="lazy" />
+                      <span className="service-icon" aria-hidden="true">
+                        <Icon size={20} />
+                      </span>
+                    </div>
+                    <div className="service-card-body">
+                      <h3>{srv.title}</h3>
+                      <p>{srv.shortDesc}</p>
+                    </div>
                   </Reveal>
                 );
               })}

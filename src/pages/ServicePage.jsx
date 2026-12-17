@@ -64,7 +64,11 @@ export default function ServicePage() {
           </div>
         </section>
       ) : (
-        <section className={`page-hero ${themeSlug}`}>
+        <section className={`page-hero page-hero-with-bg ${themeSlug}`}>
+          {service.image && (
+            <img className="hero-bg-img" src={service.image} alt="" aria-hidden="true" />
+          )}
+          <div className="hero-bg-overlay" aria-hidden="true" />
           <Reveal className="container">
             <h1>{service.heroTitle}</h1>
             <p>{service.heroSubtitle}</p>

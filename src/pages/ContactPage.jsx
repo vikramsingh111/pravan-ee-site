@@ -71,7 +71,9 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="page-hero contact">
+      <section className="page-hero page-hero-with-bg contact">
+        <img className="hero-bg-img" src="images/contact-hero.jpg" alt="" aria-hidden="true" />
+        <div className="hero-bg-overlay" aria-hidden="true" />
         <Reveal className="container">
           <h1>Contact {COMPANY.name}</h1>
           <p>Share your project requirement and get technical guidance with clear next steps.</p>
@@ -217,7 +219,7 @@ export default function ContactPage() {
                   <strong>Location:</strong> {COMPANY.location}
                 </p>
                 <p>
-                  <strong>Business Hours:</strong> Monday to Saturday, 9:30 AM to 7:00 PM
+                  <strong>Business Hours:</strong> Monday to Saturday, 10:00 AM to 8:00 PM
                 </p>
               </Reveal>
 

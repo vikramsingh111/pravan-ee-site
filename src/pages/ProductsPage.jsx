@@ -42,7 +42,9 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="page-hero products">
+      <section className="page-hero page-hero-with-bg products">
+        <img className="hero-bg-img" src="images/Solar-02.jpeg" alt="" aria-hidden="true" />
+        <div className="hero-bg-overlay" aria-hidden="true" />
         <Reveal className="container">
           <h1>Product Portfolio &amp; Approved Brands</h1>
           <p>

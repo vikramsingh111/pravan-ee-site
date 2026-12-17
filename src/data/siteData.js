@@ -5,7 +5,7 @@ export const COMPANY = {
   location: 'Varanasi, Uttar Pradesh, India',
   phones: ['+91-7985618808', '+91-7982293028'],
   email: 'info@pravangroup.com',
-  hours: 'Mon – Sat: 9:30 AM – 7:00 PM',
+  hours: 'Mon – Sat: 10:00 AM – 8:00 PM',
   footerDescription:
     'Delivering high-reliability electrical solutions, power distribution, safety audits, and renewable energy systems.',
 };
@@ -134,6 +134,9 @@ export const PARTNER_LOGOS = [
   { name: 'Polycab', src: 'logo/polycab.png' },
   { name: 'Legrand', src: 'logo/legrand.png' },
   { name: 'Luminous', src: 'logo/luminous.png' },
+  { name: 'POM Power', src: 'logo/pompower.webp' },
+  { name: 'Selec', src: 'logo/Selec.png' },
+  { name: 'Gronsol', src: 'logo/gronsol.png' },
   { name: 'Growatt', src: 'logo/Growatt.png' },
 ];
 
@@ -143,6 +146,7 @@ export const SERVICES = [
     title: 'HT and LT Installation',
     shortDesc: 'Substation, cable network, panel installation, and commissioning support.',
     icon: 'zap',
+    image: 'images/services/ht-lt.jpg',
     heroTitle: 'HT and LT Installation',
     heroSubtitle:
       'End-to-end 11kV/33kV & LT power distribution setup with engineering clarity, execution quality, and commissioning confidence.',
@@ -182,6 +186,7 @@ export const SERVICES = [
     title: 'Industrial Wiring',
     shortDesc: 'Power and control wiring for plants, utility areas, and process equipment.',
     icon: 'factory',
+    image: 'images/services/industrial-wiring.jpg',
     heroTitle: 'Industrial Wiring',
     heroSubtitle:
       'Structured power, control, and instrumentation cabling engineered for continuous industrial operations and easy maintenance.',
@@ -220,6 +225,7 @@ export const SERVICES = [
     title: 'Testing and Commissioning',
     shortDesc: 'Pre-commission checks, test records, and startup assurance.',
     icon: 'activity',
+    image: 'images/services/testing.jpg',
     heroTitle: 'Testing and Commissioning',
     heroSubtitle:
       'Systematic pre-commissioning verification, relay/breaker checks, and traceable test documentation before energization.',
@@ -258,6 +264,7 @@ export const SERVICES = [
     title: 'Safety and Audit',
     shortDesc: 'Safety review, earthing checks, and compliance recommendations.',
     icon: 'shield',
+    image: 'images/services/safety.jpg',
     heroTitle: 'Electrical Safety and Audit',
     heroSubtitle:
       'Comprehensive electrical hazard identification, earthing/LA inspection, and CEA-aligned compliance recommendations.',
@@ -296,6 +303,7 @@ export const SERVICES = [
     title: 'Solar Installation',
     shortDesc: 'On-grid rooftop and ground systems with sizing and savings guidance.',
     icon: 'sun',
+    image: 'images/Solar-01.jpeg',
     heroTitle: 'Solar EPC and Installation Services',
     heroSubtitle:
       'Complete technical execution from site survey to synchronization with robust safety and performance standards.',
@@ -346,6 +354,7 @@ export const SERVICES = [
     title: 'Electrical Consultancy',
     shortDesc: 'Load planning, design review, and optimization for reliable operations.',
     icon: 'book',
+    image: 'images/services/consultancy.jpg',
     heroTitle: 'Electrical Consultancy',
     heroSubtitle:
       'Load study, SLD/design review, BOQ optimization, and statutory compliance advisory for reliable power infrastructure.',
@@ -529,12 +538,28 @@ export const PRODUCT_CATEGORIES = [
     subtitle: 'High-efficiency grid-tie, hybrid, and off-grid solar inverters for varied load profiles.',
     items: [
       {
-        brand: 'Luminous',
-        logo: 'logo/luminous.png',
-        badge: 'Popular',
-        subtitle: 'Home & SME off-grid / hybrid inverters.',
-        specs: ['NXG & Solarverter Pro series.', 'Pure sine-wave output.', 'Smart MPPT charge controllers.'],
-        url: 'https://www.luminousindia.com/product/solar-off-grid-combo-nxg-1150e-solar-battery-150-ah-1-n-solar-panel-170-w-5-n',
+        brand: 'POM Power',
+        logo: 'logo/pompower.webp',
+        badge: 'Featured',
+        subtitle: 'Solar grid-tie, hybrid & industrial power inverters.',
+        specs: ['Single & three-phase solar inverters.', 'High-efficiency MPPT tracking.', 'Industrial UPS & power conditioning.'],
+        url: 'https://pompower.in/',
+      },
+      {
+        brand: 'Selec',
+        logo: 'logo/Selec.png',
+        badge: 'Featured',
+        subtitle: 'BIS-certified Indian on-grid solar inverters.',
+        specs: ['Single & three-phase grid-tie range.', 'Wide MPPT voltage & IP65 protection.', 'Smart remote monitoring support.'],
+        url: 'https://www.selec.com/',
+      },
+      {
+        brand: 'Gronsol',
+        logo: 'logo/gronsol.png',
+        badge: 'Featured',
+        subtitle: 'High-efficiency on-grid & hybrid solar inverters.',
+        specs: ['Single & three-phase solar inverters.', 'MPPT optimization & grid compliance.', 'IP65 outdoor-ready design.'],
+        url: 'https://gronsol.com/',
       },
       {
         brand: 'Growatt',
@@ -543,6 +568,14 @@ export const PRODUCT_CATEGORIES = [
         subtitle: 'String inverters for residential & C&I.',
         specs: ['MIN / MOD / MID on-grid series.', 'Dual MPPT & AFCI protection.', 'Wi-Fi / GPRS remote monitoring.'],
         url: 'https://en.growatt.com/products/min-2500-6000tl-x-x2%28pro%29-xh',
+      },
+      {
+        brand: 'Luminous',
+        logo: 'logo/luminous.png',
+        badge: 'Popular',
+        subtitle: 'Home & SME off-grid / hybrid inverters.',
+        specs: ['NXG & Solarverter Pro series.', 'Pure sine-wave output.', 'Smart MPPT charge controllers.'],
+        url: 'https://www.luminousindia.com/product/solar-off-grid-combo-nxg-1150e-solar-battery-150-ah-1-n-solar-panel-170-w-5-n',
       },
       {
         brand: 'GoodWe',

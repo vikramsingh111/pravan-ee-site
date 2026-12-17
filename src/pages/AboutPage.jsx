@@ -8,7 +8,9 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="page-hero about">
+      <section className="page-hero page-hero-with-bg about">
+        <img className="hero-bg-img" src="images/about-hero.jpg" alt="" aria-hidden="true" />
+        <div className="hero-bg-overlay" aria-hidden="true" />
         <Reveal className="container">
           <h1>About Pravan Group</h1>
           <p>
